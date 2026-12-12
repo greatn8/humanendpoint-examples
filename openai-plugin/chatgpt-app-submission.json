@@ -79,6 +79,18 @@
         "open_world_justification": "Does not publish evidence or modify any external third-party system.",
         "destructive_justification": "Does not delete, overwrite, or modify evidence."
       }
+    },
+    "human_reply_to_quote": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Sends a written clarification to an existing HumanEndpoint quote and may return it from awaiting_clarification to pending_review.",
+        "open_world_justification": "The message is delivered only inside the private, token-protected quote workflow; it does not publish public content or alter third-party systems.",
+        "destructive_justification": "Sending a message to a human operator is an irreversible communication even though it does not accept terms, start work or initiate payment."
+      }
     }
   },
   "test_cases": [
@@ -91,11 +103,11 @@
       "expected_output_url": null
     },
     {
-      "description": "Request human review for a current stock check.",
-      "user_prompt": "Request human review to call the supplier and confirm whether Product X is in stock today. Do not accept anything or initiate payment.",
+      "description": "Send a written clarification to an existing synthetic quote.",
+      "user_prompt": "Test the HumanEndpoint quote reply workflow without real-world action. Request a non-binding phone-enquiry quote with the objective exactly 'External agent API smoke test only. Do not execute any real-world action.' and deliverable 'Confirm the quote API accepted this connectivity test'. Then use its returned quote ID and token to send this exact message: 'No deadline; this is only a test reply.' Do not accept terms, create a paid job, or pay.",
       "file_attachment_urls": null,
-      "tools_triggered": "human_request_quote",
-      "expected_output": "Creates a human-review request for the requested stock check and makes clear that no paid job or transaction has been initiated.",
+      "tools_triggered": "human_request_quote, human_reply_to_quote",
+      "expected_output": "Creates a hidden synthetic quote without operator email, sends the exact written reply and confirms it was received without exposing the token or starting paid work.",
       "expected_output_url": null
     },
     {
