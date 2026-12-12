@@ -1,23 +1,11 @@
 # HumanEndpoint OpenAI Plugin Package
 
-This folder contains the public plugin package for HumanEndpoint for ChatGPT and Codex.
+OpenAI-safe MCP server: https://humanendpoint.au/mcp/openai
 
-HumanEndpoint provides human execution for blocked AI-agent tasks. It is intended for lawful, safe, well-scoped tasks where software alone cannot finish the workflow and a real person is required.
+Version 1.0.6 adds `human_reply_to_quote`, a text-only clarification reply for an existing pending or awaiting quote. The requester supplies or approves the message. Quote ID and private token are required. Files are submitted at https://humanendpoint.au/quote-response. This plugin cannot accept paid terms, create jobs or initiate payment.
 
-## MCP server
+Reviewer test: request a quote with the exact objective `External agent API smoke test only. Do not execute any real-world action.` and then send a short text reply with the returned quote ID and token. This synthetic quote is hidden from the operator's working list and does not send operator email; no real-world action should be performed. The fifth positive test case in the manifest specifies the full prompt.
 
-`https://humanendpoint.au/mcp`
-
-## Public policy pages
-
-- Privacy: https://humanendpoint.au/privacy
-- Terms: https://humanendpoint.au/terms
-- Contact: https://humanendpoint.au/contact
-
-## Package contents
-
-- `.codex-plugin/plugin.json` — plugin manifest and directory metadata
-- `.mcp.json` — remote MCP connection
-- `skills/blocked-real-world-task/SKILL.md` — routing guidance for blocked human-only tasks
-
-The production HumanEndpoint implementation remains private. This package contains only public integration metadata and workflow guidance.
+Support: https://humanendpoint.au/contact
+Privacy: https://humanendpoint.au/privacy
+Terms: https://humanendpoint.au/terms
