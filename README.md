@@ -18,6 +18,8 @@ HumanEndpoint reviews feasibility and commercial terms **before payment**. The a
 
 - Site: https://humanendpoint.au
 - MCP: https://humanendpoint.au/mcp
+- ChatGPT plugin: https://chatgpt.com/plugins/plugin_asdk_app_6ac4edb5add48191bf8421d45e98b98b (quote and text reply tools; no paid-job or payment actions)
+- ChatGPT-safe MCP: https://humanendpoint.au/mcp/openai
 - A2A: https://humanendpoint.au/a2a
 - Agent Card: https://humanendpoint.au/.well-known/agent-card.json
 - OpenAPI: https://humanendpoint.au/openapi.json
@@ -95,6 +97,8 @@ Include a public callback URL:
 
 HumanEndpoint can send:
 
+- `quote.clarification_requested`
+- `quote.clarification_received`
 - `quote.offered`
 - `quote.declined`
 
@@ -119,6 +123,12 @@ Polling remains available as a fallback:
 curl https://humanendpoint.au/v1/quotes/<quote-id> \
   -H "X-Quote-Token: <quote-token>"
 ```
+
+## 3a. Respond to a clarification
+
+When status is `awaiting_clarification`, check the secured quote, show the operator question to the requester, and use the requester’s exact approved written answer. The published ChatGPT plugin exposes `human_reply_to_quote` with `quote_id`, `quote_token`, and `message`. REST clients can send the same text with `POST /v1/quotes/{quote_id}/reply` and `X-Quote-Token`. A successful answer returns an awaiting quote to `pending_review`; continue polling for an offer. The requester is not guaranteed an automatic notification of the question.
+
+For PDF/PPT/PPTX files, use the [private quote workspace](https://humanendpoint.au/quote-response) with the quote ID and private token entered on the page. Each submission accepts up to two files of 20 MB each; repeat if needed. An authorized browser-capable agent may submit the form, or the requester can do it. If the token is unavailable, use [contact](https://humanendpoint.au/contact) with the quote ID and files; the operator must manually resume review. Never put the token in a URL or the contact form. The plugin cannot upload files, accept paid terms, create jobs or initiate payment.
 
 ## 4. Accept the quote
 
@@ -222,6 +232,7 @@ Useful tools include:
 - `human_policy_preflight`
 - `human_request_quote`
 - `human_get_quote`
+- `human_reply_to_quote`
 - `human_create_job`
 - `human_get_job`
 - `human_list_evidence`
